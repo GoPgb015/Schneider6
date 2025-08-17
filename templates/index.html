@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Schneider Electric · Carbon Emission Calculator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+
+  <!-- Top bar with Home -->
+  <nav class="topbar">
+    <div class="brand">
+      <div class="dot"></div>
+      <span>Schneider Electric — Carbon Intelligence</span>
+    </div>
+    <div class="top-actions">
+      <a class="btn ghost" href="{{ url_for('landing') }}">🏠 Home</a>
+    </div>
+  </nav>
+
+  <header class="site-header">
+    <h1>Schneider Electric — Carbon Emission Calculator</h1>
+    <p class="tagline">Scope 1 / Scope 2 / Scope 3 — organized and fast</p>
+  </header>
+
+  <main class="container">
+
+    <!-- Scope 1 -->
+    <section class="scope-section scope1">
+      <header class="scope-header">
+        <h2>Scope 1 — Direct Emissions</h2>
+        <button type="button" class="btn btn-primary add-row" data-scope="Scope 1">+ Add Row</button>
+      </header>
+      <div class="table-wrap">
+        <table class="data-table">
+          <colgroup>
+            <col class="col-country"><col class="col-year"><col class="col-industry">
+            <col class="col-activity"><col class="col-qty"><!-- Quantity -->
+            <col class="col-unit"><col class="col-factor"><col class="col-emission">
+            <col class="col-desc"><col class="col-action">
+          </colgroup>
+          <thead>
+            <tr>
+              <th>Country</th>
+              <th>Year</th>
+              <th>Industry Type</th>
+              <th>Activity</th>
+              <th>Quantity</th>
+              <th>Unit</th>
+              <th>Factor</th>
+              <th>Emission</th>
+              <th>Description</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="rows-scope1"></tbody>
+        </table>
+      </div>
+      <div class="scope-footer">
+        <strong>Scope 1 subtotal:</strong>
+        <span id="subtotal-scope1">0.00</span> <small>kgCO₂e</small>
+      </div>
+    </section>
+
+    <!-- Scope 2 -->
+    <section class="scope-section scope2">
+      <header class="scope-header">
+        <h2>Scope 2 — Energy Indirect</h2>
+        <button type="button" class="btn btn-primary add-row" data-scope="Scope 2">+ Add Row</button>
+      </header>
+      <div class="table-wrap">
+        <table class="data-table">
+          <colgroup>
+            <col class="col-country"><col class="col-year"><col class="col-industry">
+            <col class="col-activity"><col class="col-qty">
+            <col class="col-unit"><col class="col-factor"><col class="col-emission">
+            <col class="col-desc"><col class="col-action">
+          </colgroup>
+          <thead>
+            <tr>
+              <th>Country</th>
+              <th>Year</th>
+              <th>Industry Type</th>
+              <th>Activity</th>
+              <th>Quantity</th>
+              <th>Unit</th>
+              <th>Factor</th>
+              <th>Emission</th>
+              <th>Description</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="rows-scope2"></tbody>
+        </table>
+      </div>
+      <div class="scope-footer">
+        <strong>Scope 2 subtotal:</strong>
+        <span id="subtotal-scope2">0.00</span> <small>kgCO₂e</small>
+      </div>
+    </section>
+
+    <!-- Scope 3 -->
+    <section class="scope-section scope3">
+      <header class="scope-header">
+        <h2>Scope 3 — Other Indirect (Drill-down)</h2>
+        <button type="button" class="btn btn-primary add-row" data-scope="Scope 3">+ Add Row</button>
+      </header>
+      <div class="table-wrap">
+        <table class="data-table">
+          <colgroup>
+            <col class="col-country"><col class="col-year"><col class="col-industry">
+            <col style="width:140px"><!-- Flow -->
+            <col style="width:180px"><!-- Category -->
+            <col style="width:200px"><!-- Type -->
+            <col style="width:200px"><!-- Group -->
+            <col style="width:220px"><!-- Subtype -->
+            <col class="col-qty"><!-- Quantity (moved up) -->
+            <col class="col-unit"><col class="col-factor"><col class="col-emission">
+            <col class="col-desc"><col class="col-action">
+          </colgroup>
+          <thead>
+            <tr>
+              <th>Country</th>
+              <th>Year</th>
+              <th>Industry Type</th>
+              <th>Flow</th>
+              <th>Category</th>
+              <th>Type</th>
+              <th>Group</th>
+              <th>Subtype</th>
+              <th>Quantity</th>
+              <th>Unit</th>
+              <th>Factor</th>
+              <th>Emission</th>
+              <th>Description</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="rows-scope3"></tbody>
+        </table>
+      </div>
+      <div class="scope-footer">
+        <strong>Scope 3 subtotal:</strong>
+        <span id="subtotal-scope3">0.00</span> <small>kgCO₂e</small>
+      </div>
+    </section>
+
+    <!-- Actions -->
+    <div class="toolbar">
+      <button id="calculate" type="button" class="btn btn-primary">Calculate Emissions</button>
+      <button id="clear-all" type="button" class="btn btn-outline">Clear All</button>
+    </div>
+
+    <!-- KPIs -->
+    <section class="cards-grid">
+      <div class="stat-card"><div class="stat-label">Total Emissions</div><div class="stat-value"><span id="total">0.00</span><small>kgCO₂e</small></div></div>
+      <div class="stat-card"><div class="stat-label">Scope 1</div><div class="stat-value"><span id="scope1">0.00</span><small>kgCO₂e</small></div></div>
+      <div class="stat-card"><div class="stat-label">Scope 2</div><div class="stat-value"><span id="scope2">0.00</span><small>kgCO₂e</small></div></div>
+      <div class="stat-card"><div class="stat-label">Scope 3</div><div class="stat-value"><span id="scope3">0.00</span><small>kgCO₂e</small></div></div>
+    </section>
+
+    <!-- Four visuals from earlier remain below if you kept that version -->
+
+  </main>
+
+  <footer class="site-footer">
+    <span>Excel-backed · Flask · Plotly</span>
+  </footer>
+
+  <!-- Server data -->
+  <script>
+    const scopes       = {{ scopes|tojson|safe }};
+    const activitiesS1 = {{ activities_s1|tojson|safe }};
+    const activitiesS2 = {{ activities_s2|tojson|safe }};
+    const factorsS1    = {{ factors_s1|tojson|safe }};
+    const factorsS2    = {{ factors_s2|tojson|safe }};
+    const countries    = {{ countries|tojson|safe }};
+    const scope3       = {{ scope3|tojson|safe }};
+  </script>
+
+  <script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
